@@ -548,7 +548,7 @@ while True:
                 dumpmem()
             debugger("error")
 
-        # A
+        # A (add)
         if OP == (2, 1):
             p = getnum(PC+2)
             q = getnum(PC+7)
@@ -557,7 +557,7 @@ while True:
             setnum(getim(PC+2), pi + qi, digits = len(p[0]), over = set_over(p[0], q[0]))
             set_ind(pi + qi)
 
-        # AM
+        # AM (add immediate)
         if OP == (1, 1):
             p = getnum(PC+2)
             q = getimflag(PC+7)
@@ -566,7 +566,7 @@ while True:
             setnum(getim(PC+2), pi + qi, digits = len(p[0]), over = set_over(p[0], q[0]))
             set_ind(pi + qi)
 
-        # M
+        # M (multiply)
         if OP == (2, 3):
             p = getnum(PC+2)
             q = getnum(PC+7)
@@ -578,7 +578,7 @@ while True:
             setnum(99, pi * qi, digits = len(p[0]) + len(q[0]))
             set_ind(pi * qi)
 
-        # MM
+        # MM (multiply immediate)
         if OP == (1, 3):
             p = getnum(PC+2)
             q = getimflag(PC+7)
@@ -590,7 +590,7 @@ while True:
             setnum(99, pi * qi, digits = len(p[0]) + len(q[0]))
             set_ind(pi * qi)
 
-        # LD
+        # LD (load dividend)
         if OP == (2, 8):
             p = getim(PC+2)
             q = getim(PC+7)
@@ -607,7 +607,7 @@ while True:
                 p -= 1
                 q -= 1
 
-        # LDM
+        # LDM (load dividend immediate)
         if OP == (1, 8):
             p = getim(PC+2)
             q = PC + 11
@@ -624,7 +624,7 @@ while True:
                 p -= 1
                 q -= 1
 
-        # D
+        # D (divide)
         if OP == (2, 9):
             if DIV_WORKAROUND:
                 for i in range(getim(PC+2)+1, 99):
@@ -655,7 +655,7 @@ while True:
                 if first_digit:
                     IND["OVERFLOW"] = True
 
-        # DM
+        # DM (divide immediate)
         if OP == (1, 9):
             p = getnum(0, x2 = 99)
             q = getimflag(PC+7)
@@ -683,7 +683,7 @@ while True:
                 if first_digit:
                     IND["OVERFLOW"] = True
 
-        # CM
+        # CM (compare immediate)
         if OP == (1, 4):
             p = getnum(PC+2)
             q = getimflag(PC+7)
@@ -702,7 +702,7 @@ while True:
             else:
                 IND["HEQ"] = False
 
-        # C
+        # C (compare)
         if OP == (2, 4):
             p = getnum(PC+2)
             q = getnum(PC+7)
@@ -724,11 +724,11 @@ while True:
                 if len(p[0]) < len(q[0]):
                     IND["OVERFLOW"] = True
 
-        # CF
+        # CF (clear flag)
         if OP == (3, 3):
             F[getim(PC+2)] = 0
 
-        # H
+        # H (halt)
         if OP == (4, 8):
             #break
             print()
@@ -737,7 +737,7 @@ while True:
             PC += 12
             continue
 
-        # S
+        # S (subtract)
         if OP == (2, 2):
             p = getnum(PC+2)
             q = getnum(PC+7)
@@ -746,7 +746,7 @@ while True:
             setnum(getim(PC+2), pi - qi, digits = len(p[0]), over = set_over(p[0], q[0]))
             set_ind(pi - qi)
 
-        # SM
+        # SM (subtract immediate)
         if OP == (1, 2):
             p = getnum(PC+2)
             q = getimflag(PC+7)
@@ -755,11 +755,11 @@ while True:
             setnum(getim(PC+2), pi - qi, digits = len(p[0]), over = set_over(p[0], q[0]))
             set_ind(pi - qi)
 
-        # SF
+        # SF (set flag)
         if OP == (3, 2):
             F[getim(PC+2)] = 1
 
-        # RA
+        # RA (read alphameric)
         if OP == (3, 7):
             n = getim(PC+2)
             dev = M[PC + 9]
@@ -776,7 +776,7 @@ while True:
                     except KeyError:
                         pass
 
-        # RN
+        # RN (read numeric)
         if OP == (3, 6):
             pos = getim(PC+2)
             dev = M[PC + 9]
@@ -788,7 +788,7 @@ while True:
                 for n, x in enumerate(s):
                     M[pos+n] = int(x)
 
-        # WA
+        # WA (write alphamerically)
         if OP == (3, 9):
             n = getim(PC+2)-1
             start = n
@@ -823,7 +823,7 @@ while True:
                 OUTFILE.write("\n")
                 OUTFILE.flush()
 
-        # WN
+        # WN (write numerically)
         if OP == (3, 8):
             n = getim(PC+2)
             start = n
@@ -854,7 +854,7 @@ while True:
                 OUTFILE.write("\n")
                 OUTFILE.flush()
 
-        # DN
+        # DN (dump numeric)
         if OP == (3, 5):
             start = getim(PC+2)
             dev = M[PC + 9]
@@ -882,7 +882,7 @@ while True:
                 OUTFILE.write("\n")
                 OUTFILE.flush()
 
-        # TF
+        # TF (transmit field)
         if OP == (2, 6):
             p = getim(PC+2)
             q = getim(PC+7)
@@ -895,7 +895,7 @@ while True:
                 p -= 1
                 q -= 1
 
-        # TR
+        # TR (transmit record)
         if OP == (3, 1):
             p = getim(PC+2)
             q = getim(PC+7)
@@ -908,7 +908,7 @@ while True:
                 p += 1
                 q += 1
 
-        # TFM
+        # TFM (transmit field immediate)
         if OP == (1, 6):
             p = getim(PC+2)
             q = PC+11
@@ -921,7 +921,7 @@ while True:
                 p -= 1
                 q -= 1
 
-        # BTM
+        # BTM (branch and transmit immediate)
         if OP == (1, 7):
             pos = getim(PC+2)
             for i in range(4, -11, -1):    # SPS wants to copy more than 5 digits with BTM!
@@ -933,7 +933,7 @@ while True:
             PC = pos
             continue
 
-        # BT
+        # BT (branch and transmit)
         if OP == (2, 7):
             pos = getim(PC+2)
             q = getim(PC+7)
@@ -949,12 +949,12 @@ while True:
             PC = pos
             continue
 
-        # BB
+        # BB (branch back)
         if OP == (4, 2):
             PC = BRANCH_BACK
             continue
 
-        # BI
+        # BI (branch indicator)
         if OP == (4, 6):
             pos = getim(PC+2)
             dev = 10 * M[PC+8] + M[PC+9]
@@ -1010,7 +1010,7 @@ while True:
                 print("*** BI fail", PC, pos, dev)
                 debugger("halt")
 
-        # BNI
+        # BNI (branch no indicator)
         if OP == (4, 7):
             pos = getim(PC+2)
             dev = 10 * M[PC+8] + M[PC+9]
@@ -1066,14 +1066,14 @@ while True:
                 print("*** BNI fail", PC, pos, dev)
                 debugger("halt")
 
-        # B
+        # B (branch)
         if OP == (4, 9):
             pos = getim(PC+2)
             PC = pos
             #print("B PC:", PC)
             continue
 
-        # BD
+        # BD (branch on digit)
         if OP == (4, 3):
             pos = getim(PC+2)
             q = getim(PC+7)
@@ -1082,7 +1082,7 @@ while True:
                 PC = pos
                 continue
 
-        # BNF
+        # BNF (branch no flag)
         if OP == (4, 4):
             pos = getim(PC+2)
             q = getim(PC+7)
@@ -1090,7 +1090,7 @@ while True:
                 PC = pos
                 continue
 
-        # BNR
+        # BNR (branch no record mark)
         if OP == (4, 5):
             p = getim(PC+2)
             q = getim(PC+7)
@@ -1099,20 +1099,20 @@ while True:
                 PC = p
                 continue
 
-        # TD
+        # TD (transmit digit)
         if OP == (2, 5):
             p = getim(PC+2)
             q = getim(PC+7)
             M[p] = M[q]
             F[p] = F[q]
 
-        # TDM
+        # TDM (transmit digit immediate)
         if OP == (1, 5):
             p = getim(PC+2)
             M[p] = M[PC+11]
             F[p] = F[PC+11]
 
-        # K
+        # K (control; output a space, tab, or carriage return)
         if OP == (3, 4):
             dev = M[PC+9]
             if dev == 1:
