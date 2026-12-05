@@ -1,12 +1,22 @@
 ![logo](logo.png "Py1620 logo")
 
-## Py1620 (IBM 1620 emulator)
+## Py1620 (IBM 1620 emulator in Python)
 
-This **[IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Python** can now run the famous IBM 1620 baseball game. Also included are the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe from the 1620 General Program Library, and "99 Bottles of Beer" by Chuck Guzis among others. This README demonstrates various games and demo programs for the 1620 and also shows how to run Fortran, GOTRAN, and assembly programs.
+An easy-to-use [IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Python which emulates a punch card-based Model 1 with 20,000 decimal digits of memory plus the optional divide instructions.
 
-The emulated machine is an **IBM 1620 Model 1 with 20,000 decimal digits of memory plus the optional divide instructions**. Other special features (such as indirect addressing or floating point instructions) are not supported. The addition and multiplication tables in 1620 memory are not used but standard Python integer math. **Input and output are done via punch cards (= text files) and the typewriter (= terminal).**
+* Other special 1620 features (such as indirect addressing or floating point instructions) are **not** supported to keep the emulator code simple.
 
-Also see my [IBM1620-Baseball](https://github.com/mdoege/IBM1620-Baseball) repo for additional IBM 1620 tools and documentation.
+* Standard Python integer math is used instead of the addition and multiplication tables in 1620 memory, so the emulator is pretty fast.
+
+* 1620 inputs and outputs are "punch cards" (text files in SIMH format) and the "typewriter" (terminal).
+
+* There is a built-in debugger, inspired by the debugger in SIMH.
+
+* This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe from the 1620 General Program Library, or "99 Bottles of Beer" by Chuck Guzis among others.
+
+* This README file demonstrates various 1620 games and demo programs. It also shows how to run Fortran, GOTRAN, and assembly programs or how to compile source code with the PDQ Fortran compiler.
+
+* My [IBM1620-Baseball](https://github.com/mdoege/IBM1620-Baseball) repo has additional IBM 1620 tools and documentation.
 
 ### Emulator usage
 
@@ -103,7 +113,7 @@ Assembly was done with [SPS1620](https://github.com/IBM-1620/SPS1620), a Java-ba
 
 The TXT files on the other hand have been assembled in Py1620 with the SPS assembler. The main difference is that the TXT binaries will halt after loading.
 
-### IBM 1620 background information
+### Some IBM 1620 history, personal ruminations, and background information
 
 The **decimal-based IBM 1620** (codename CADET) computer was intended for **science and engineering applications** and was, like its business-oriented counterpart the **IBM 1401** (codename SPACE), part of IBM's late 1950s effort to produce **smaller, more affordable computers** using the latest technology (core memory, transistors) that would appeal to budget-conscious first-time computer buyers such as **Universities and mid-size business**. Both computers were announced in 1959, were very successful in their respective niches and were often in use into the early 1970s. They were also kept alive by **emulation**, as IBM 360-type mainframes supported emulating them.
 
