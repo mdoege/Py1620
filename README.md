@@ -8,13 +8,13 @@ An easy-to-use [IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Py
 
 * Standard Python integer math is used instead of the addition and multiplication tables in 1620 memory, so the emulator is pretty fast.
 
-* 1620 inputs and outputs are "punch cards" (text files in SIMH format) and the "typewriter" (terminal).
+* IBM 1620 inputs and outputs are "punch cards" (text files in SIMH format) and the "typewriter" (terminal).
 
 * There is a built-in debugger, inspired by the debugger in SIMH.
 
 * This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe from the 1620 General Program Library, or "99 Bottles of Beer" by Chuck Guzis among others.
 
-* This README file demonstrates various 1620 games and demo programs. It also shows how to run Fortran, GOTRAN, and assembly programs or how to compile source code with the PDQ Fortran compiler.
+* This README file demonstrates various 1620 games and demo programs. It also shows how to compile source code with the PDQ Fortran compiler or how to run GOTRAN and assembly programs.
 
 * My [IBM1620-Baseball](https://github.com/mdoege/IBM1620-Baseball) repo has additional IBM 1620 tools and documentation.
 
@@ -24,7 +24,13 @@ An easy-to-use [IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Py
 
 ```python3 py1620.py input.txt [0000] [output.txt]```
 
-where input.txt is either a **card reader input file** in SIMH format or a CMEM core memory file, 0000 are the (optional) **sense switch settings**, and output.txt is the **card punch output file** (optional).
+where
+
+* ```input.txt``` is either a card reader input file in SIMH format or a CMEM core memory file
+
+* ```0000``` are the (optional) initial settings of the four IBM 1620 sense switches, an additional method for user input that programs can check
+
+* ```output.txt``` is the (optional) card punch output file (in SIMH format)
 
 E.g., to run the baseball game with sense switch 3 set to on (= play only a single game):
 
