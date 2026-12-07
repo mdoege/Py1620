@@ -12,7 +12,7 @@ An easy-to-use [IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Py
 
 * There is a built-in debugger, inspired by the debugger in SIMH.
 
-* This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe from the 1620 General Program Library, or "99 Bottles of Beer" by Chuck Guzis among others.
+* This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe, Nim, or "99 Bottles of Beer" by Chuck Guzis among others.
 
 * This README file demonstrates various 1620 games and demo programs. It also shows how to compile source code with the PDQ Fortran compiler or how to run GOTRAN and assembly programs.
 
@@ -91,9 +91,11 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 * cal.txt: day of the week calculator
 * gotran.txt: the GOTRAN interactive programming language
 * hello.txt: Hello World assembly demo; assembled binary from hello.sps
+* nim.txt: compiled from nim.f
 * pdq.txt: PDQ Fortran compiler
 * pdq-fixed.txt: PDQ Fortran compiler subroutines (fixed format)
 * pdq-free.txt: PDQ Fortran compiler subroutines (free format)
+* pi.txt: compiled from pi.f
 * sps.txt: Symbolic Programming System (assembler)
 * test.txt: Fortran demo; compiled binary from test.f
 * tic3d.txt: 3D tic-tac-toe on a 4x4x4 grid
@@ -108,6 +110,7 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 
 * gotran_input.txt: GOTRAN
 * hello.sps: assembly
+* nim.f: Fortran
 * test.f: Fortran
 * pi.f: Fortran
 
@@ -963,9 +966,50 @@ END
 halt> q
 ```
 
+#### Playing a game of Nim
+
+The archived Bitsavers object deck of the Fortran [Nim game](https://en.wikipedia.org/wiki/Nim) (program 11.0.042) is incomplete and therefore unusable. But the game's source code (in its corrected 1965 version) has now been retyped from the documentation and can be compiled with PDQ Fortran:
+
+```
+$ cat pdq.txt nim.f pdq-fixed.txt > nim-deck.txt
+$ python3 py1620.py nim-deck.txt 0101 nim.txt
+```
+
+This IBM 1620 implementation of the game was inspired by the 1961 movie *[Last Year at Marienbad](https://en.wikipedia.org/wiki/Last_Year_at_Marienbad)*, so the program uses French words: *jouez!* (let's play) and *comment?* (sorry?). HSPH (Harvard School of Public Health) signals a computer win, while CLUNK means it lost.
+
+Running the program deck and replaying the first sample game from the Nim documentation:
+
+```
+$ python3 py1620.py nim.txt
+
+LOAD DATA
+
+
+
+JOUEZ
+*** HALT at 6914; press Return to continue; enter 'h' for help or 'q' to quit
+halt> 
+
+32
+
+ 4   6
+11
+
+ 4   1
+21
+
+ 3   1
+22
+
+ 3   1
+HSPH
+*** HALT at 11816; press Return to continue; enter 'h' for help or 'q' to quit
+halt> 
+```
+
 #### Calculating π
 
-Running this program requires setting DIV_WORKAROUND to True in Py1620.
+Running this program requires setting DIV_WORKAROUND to True in Py1620. (Apparently this emulator has some unknown bug in its division function that causes problems with division in Fortran.)
 
 ```
 $ cat pdq.txt pi.f pdq-fixed.txt > pi-deck.txt
