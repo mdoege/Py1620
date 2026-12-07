@@ -13,7 +13,7 @@
         * [Source code](#source-code)
         * [Documentation](#documentation)
         * [Rosetta Code examples](#rosetta-code-examples)
-    * [Some IBM 1620 history, personal ruminations, and background information](#some-ibm-1620-history-personal-ruminations-and-background-information)
+    * [Some background information](#some-background-information)
 * [The IBM 1620 emulator in use](#the-ibm-1620-emulator-in-use)
     * [Power of 2 demo program from the Computer History Museum](#power-of-2-demo-program-from-the-computer-history-museum)
     * [Tic-tac-toe (default program)](#tic-tac-toe-default-program)
@@ -160,27 +160,23 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 
 #### Rosetta Code examples
 
-The ```rosetta_code/``` directory contains four assembly programs which were created for [Rosetta Code](https://rosettacode.org/wiki/Category:IBM_1620_SPS): **a cellular automaton, Fibonacci numbers, FizzBuzz, and the Mandelbrot set**. Except for the Mandelbrot set (which requires floating-point instructions), all programs work in Py1620.
+The ```rosetta_code/``` directory contains four assembly programs which were created for [Rosetta Code](https://rosettacode.org/wiki/Category:IBM_1620_SPS): **a cellular automaton, Fibonacci numbers, FizzBuzz, and the Mandelbrot set**. Except for the Mandelbrot set (which requires floating point instructions), all programs work in Py1620.
 
 Assembly was done with [SPS1620](https://github.com/IBM-1620/SPS1620), a Java-based cross-assembler, to create the CRD/CMEM/LST output files.
 
 The TXT files on the other hand have been assembled in Py1620 with the SPS assembler. The main difference is that the TXT binaries will halt after loading.
 
-### Some IBM 1620 history, personal ruminations, and background information
+### Some background information
 
-The **decimal-based IBM 1620** (codename CADET) computer was intended for **science and engineering applications** and was, like its business-oriented counterpart the **IBM 1401** (codename SPACE), part of IBM's late 1950s effort to produce **smaller, more affordable computers** using the latest technology (core memory, transistors) that would appeal to budget-conscious first-time computer buyers such as **Universities and mid-size business**. Both computers were announced in 1959, were very successful in their respective niches and were often in use into the early 1970s. They were also kept alive by **emulation**, as IBM 360-type mainframes supported emulating them.
+After forking a [Python PDP-8 emulator](https://github.com/mdoege/PDP-8) and adding some nice features to it in early 2021, I became interested in writing a similarly minimalist emulator for a machine from that era from scratch. Looking at the other computers emulated by SIMH, the IBM 1620 looked promising with its decimal operation and large surviving software library, including games. After working on the emulator a little in 2021 and 2023, in 2025 I developed it some more and then it also began to support larger, more complicated programs such as the Fortran compiler. In the remainder of this section, I am comparing the 1620 to other computers, especially the PDP-8.
 
-In practice, the **1620 feels similar in some ways to an early DEC PDP** such as the PDP-8, but also opposite in other aspects, which makes it an interesting target for emulation. Both the 1620 and the PDP-8 could be considered early personal computers, apart from their high price tags and more limited production runs.
+The **IBM 1620** (codename CADET) computer was intended for **science and engineering applications** and was, like its business-oriented counterpart the **IBM 1401** (codename SPACE), part of IBM's late 1950s effort to produce **smaller, more affordable computers** using the latest technology (core memory, transistors) that would appeal to budget-conscious first-time computer buyers such as **Universities and mid-size business**. Both computers were announced in 1959, were very successful in their respective niches and were often in use into the early 1970s. They were also kept alive by emulation, as IBM 360-type mainframes supported emulating them.
 
-**Similarities between the 1620 and a PDP-8 include**: They are friendly minicomputers, not too expensive (by the standards of the day), ideal for interactive use and games. Their basic operation is quite simple, with just the computer, a terminal (teletype/typewriter), and input/output via paper media required. Magnetic storage media were supported but optional for most software (making it easier to write an emulator for these machines). An operating system is not needed; most programs run on bare metal.
+**Similarities between the 1620 and a PDP-8 include**: They are friendly minicomputers, not too expensive (by the standards of the day), ideal for interactive use and games. Their basic operation is quite simple, with just the computer, a terminal (teletype/typewriter), and input/output via paper media required. Magnetic storage media were supported but optional for most software. An operating system or monitor program are not needed; many programs run on bare metal.
 
 But in many ways the **1620 and a PDP are also very different**: punch cards (1620) vs paper tape (PDP), variable-length decimal (1620) vs binary words (PDP), a machine language that is high-level (1620) vs one that is extremely low-level (PDP-8), and booting the machine automatically from punch cards (1620) vs toggling in a paper tape loader via the front panel (PDP).
 
 The main reasons why the **1620 is relatively obscure today** compared to the more ubiquitous DEC PDP are probably that fewer 1620s were built, that they were more expensive, and that IBM customers typically rented their machines rather than purchased them, therefore fewer 1620s still exist today.
-
-A major **advantage of the 1620 for emulation** is that a lot of software for the system has survived on punch cards, mainly from Bitsavers and the CHM collection, and that it includes quite a few games and interactive demos. This is helpful when writing an emulator, because programs of different complexity which exercise the machine in different ways are ideal for testing.
-
-**Decimal computers with variable-length data words** like the 1620 are also interesting because their operation corresponds more closely to a **Turing machine** than binary computers with a fixed word size: E.g. a Turing machine can add two decimal numbers which are next to each other on the tape by performing addition digit by digit. (There are online Turing machine simulators that demonstrate this kind of program.) The 1620 also works digit by digit and—since it has no adder—it even uses a lookup table (somewhat like a state transition table in a Turing machine) to perform addition and multiplication. When the 1620 is running a program, it spends a lot of its time either searching left until it finds a flag bit on the high digit of a number or searching left or right until it hits a record mark, therefore the **(at least vague) similarity to a Turing machine** is pretty clear.
 
 ![IBM 1620](IBM_1620_at_CHM.jpg "IBM 1620 at the Computer History Museum in 2006")
 
@@ -348,7 +344,9 @@ THEN RELEASE AND START.
 
 ### One-armed bandit (aka slot machine)
 
-Setting all sense switches to off (with "t4" in the debugger in the run below) prints your account balance and resets the account to zero:
+We want to play for 50 cents, so we set sense switch 4 via the commandline. After entering a random seed, the game starts. Note that the missing character mark of the 1620 Model 1—the Cyrillic letter Ж—is used to great effect here! (Model 2 emulators just print a black rectangle instead, which looks a lot less impressive.)
+
+When you are finished playing, setting all sense switches to off (with "t4" in the debugger in the run below) prints your account balance and resets the account to zero:
 ```
 $ python3 py1620.py band.txt 0001
 
