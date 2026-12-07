@@ -28,8 +28,8 @@
     * [Day of the week (programmed in Fortran)](#day-of-the-week-programmed-in-fortran)
     * [GOTRAN](#gotran)
         * [Print sine table](#print-sine-table)
-        * [Fibonacci (iterative)](#fibonacci-iterative)
-        * [Fibonacci (exact)](#fibonacci-exact)
+        * [Fibonacci sequence and golden ratio (iterative)](#fibonacci-sequence-and-golden-ratio-iterative)
+        * [Golden ratio (exact)](#golden-ratio-exact)
         * [Reading a GOTRAN program from punch cards](#reading-a-gotran-program-from-punch-cards)
     * [PDQ Fortran](#pdq-fortran)
         * [Playing a game of Nim](#playing-a-game-of-nim)
@@ -804,7 +804,7 @@ END OF PROGRAM
 halt> 
 ```
 
-#### Fibonacci (iterative)
+#### Fibonacci sequence and golden ratio (iterative)
 
 (continuing the GOTRAN session from the previous section)
 
@@ -867,7 +867,7 @@ END OF PROGRAM
 halt> 
 ```
 
-#### Fibonacci (exact)
+#### Golden ratio (exact)
 
 (continuing the GOTRAN session from the previous section)
 
