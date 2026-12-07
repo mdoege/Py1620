@@ -11,6 +11,7 @@
         * [Card decks](#card-decks)
         * [Core memory files](#core-memory-files)
         * [Source code](#source-code)
+        * [Documentation](#documentation)
         * [Rosetta Code examples](#rosetta-code-examples)
     * [Some IBM 1620 history, personal ruminations, and background information](#some-ibm-1620-history-personal-ruminations-and-background-information)
 * [The IBM 1620 emulator in use](#the-ibm-1620-emulator-in-use)
@@ -151,6 +152,11 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 * nim.f: Fortran
 * test.f: Fortran
 * pi.f: Fortran
+
+#### Documentation
+
+* Nim.pdf: for nim.f and nim.txt
+* Tic_Tac_Toe_-_A_Learning_Program.pdf: for tic.txt
 
 #### Rosetta Code examples
 
@@ -1015,7 +1021,7 @@ $ python3 py1620.py nim-deck.txt 0101 nim.txt
 
 This IBM 1620 implementation of the game was inspired by the 1961 movie *[Last Year at Marienbad](https://en.wikipedia.org/wiki/Last_Year_at_Marienbad)*, so the program uses French words: *jouez!* (let's play) and *comment?* (sorry?). HSPH (Harvard School of Public Health) signals a computer win, while CLUNK means it lost.
 
-Running the program deck and replaying the first sample game from the Nim documentation:
+Running the program deck and replaying the first sample game from the Nim documentation (Nim.pdf):
 
 ```
 $ python3 py1620.py nim.txt
