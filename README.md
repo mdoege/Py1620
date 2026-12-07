@@ -346,7 +346,7 @@ THEN RELEASE AND START.
 
 We want to play for 50 cents, so we set sense switch 4 via the commandline. After entering a random seed, the game starts. Note that the missing character mark of the 1620 Model 1—the Cyrillic letter Ж—is used to great effect here! (Model 2 emulators just print a black rectangle instead, which looks a lot less impressive.)
 
-When you are finished playing, setting all sense switches to off (with "t4" in the debugger in the run below) prints your account balance and resets the account to zero:
+When you are finished playing, setting all sense switches to off (with "t4" in the debugger in the run below) prints your account balance and resets the account balance to zero:
 ```
 $ python3 py1620.py band.txt 0001
 
