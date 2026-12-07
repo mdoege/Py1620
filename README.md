@@ -1,7 +1,7 @@
 ![logo](logo.png "Py1620 logo")
 
-<details>
- <summary>Table of Contents</summary>
+**Table of Contents**
+
 * [Py1620 (IBM 1620 emulator in Python)](#py1620-(ibm-1620-emulator-in-python))
     * [Emulator usage](#emulator-usage)
         * [Running the emulator](#running-the-emulator)
@@ -37,7 +37,6 @@
     * [CU01 general op codes diagnostic](#cu01-general-op-codes-diagnostic)
     * [Credits](#credits)
     * [Further reading](#further-reading)
-</details>
 
 ## Py1620 (IBM 1620 emulator in Python)
 
