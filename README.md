@@ -147,6 +147,7 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 
 #### Source code
 
+* cal.f: Fortran
 * gotran_input.txt: GOTRAN
 * hello.sps: assembly
 * nim.f: Fortran
