@@ -6,7 +6,6 @@ from array import array
 DEBUG = False           # log commands to cmd.txt?
 SLOW  = False           # realistic output speed (10 cps)?
 SINGLE_STEP = False     # single-step/manual mode
-DIV_WORKAROUND = False  # enable division workaround for PDQ Fortran binaries
 
 if len(sys.argv) > 1 and sys.argv[1][-5:] == ".cmem":
     CMEM = True     # read from CMEM file
@@ -599,6 +598,8 @@ while True:
                 M[i] = 0
                 F[i] = 0
             F[99] = F[q]
+            if p != 99:
+                F[p] = 0
             while True:
                 M[p] = M[q]
                 if (F[q] and q != start):
@@ -616,6 +617,8 @@ while True:
                 M[i] = 0
                 F[i] = 0
             F[99] = F[q]
+            if p != 99:
+                F[p] = 0
             while True:
                 M[p] = M[q]
                 if (F[q] and q != start):
@@ -626,9 +629,7 @@ while True:
 
         # D (divide)
         if OP == (2, 9):
-            if DIV_WORKAROUND:
-                for i in range(getim(PC+2)+1, 99):
-                    F[i] = 0
+            F[getim(PC+2)+1] = 0
             p = getnum(0, x2 = 99)
             q = getnum(PC+7)
             pi, qi = p[1] * int(p[0]), q[1] * int(q[0])
@@ -650,13 +651,14 @@ while True:
                 setnum(99, m, digits = dig_rem)
                 if not same_sign(pi, qi):
                     d = -d
-                setnum(99 - dig_rem, d, digits = len(p[0]), over = set_over(p[0], q[0]))
+                setnum(99 - dig_rem, d)
                 set_ind(pi / qi)
                 if first_digit:
                     IND["OVERFLOW"] = True
 
         # DM (divide immediate)
         if OP == (1, 9):
+            F[getim(PC+2)+1] = 0
             p = getnum(0, x2 = 99)
             q = getimflag(PC+7)
             pi, qi = p[1] * int(p[0]), q[1] * int(q[0])
@@ -678,7 +680,7 @@ while True:
                 setnum(99, m, digits = dig_rem)
                 if not same_sign(pi, qi):
                     d = -d
-                setnum(99 - dig_rem, d, digits = len(p[0]), over = set_over(p[0], q[0]))
+                setnum(99 - dig_rem, d)
                 set_ind(pi / qi)
                 if first_digit:
                     IND["OVERFLOW"] = True
@@ -916,7 +918,7 @@ while True:
             while True:
                 M[p] = M[q]
                 F[p] = F[q]
-                if (F[q] and p != start) or q == PC+7:
+                if (F[q] and p != start):
                     break
                 p -= 1
                 q -= 1

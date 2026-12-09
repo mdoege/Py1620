@@ -760,6 +760,8 @@ halt>
 
 GOTRAN is an interactive Fortran-like programming language for the IBM 1620. A program is entered from the typewriter (or read from cards) and after a final ```END``` statement, the machine halts. Starting the machine runs the program. Then it halts again and the next program can be entered.
 
+Note that real numbers always need to include a decimal point, so e.g. enter "5." instead of just "5"!
+
 Here are three GOTRAN programs. The first one computes the sine for different angles, the second one the Fibonacci sequence and the golden ratio, and the third one computes the golden ratio directly:
 
 #### Print sine table
@@ -946,7 +948,7 @@ START
 ]6600        X=0
 ]6636        PRINT 3
 ]6648   3    FORMAT (36H           X      SIN(X)      COS(X))
-]6744        DO 1 I=1,10
+]6744        DO 1 I=1,50
 ]6756        Y=SIN(X)
 ]6780        Z=COS(X)
 ]6804        PRINT 2,X,Y,Z
@@ -1004,6 +1006,46 @@ LOAD DATA
     2.100000     .863209    -.504846
     2.400000     .675463    -.737393
     2.700000     .427379    -.904072
+    3.000000     .141120    -.989992
+    3.300000    -.157745    -.987479
+    3.600000    -.442520    -.896758
+    3.900000    -.687766    -.725932
+    4.200000    -.871575    -.490260
+    4.500000    -.977530    -.210795
+    4.800000    -.996164     .087498
+    5.100000    -.925814     .377977
+    5.400000    -.772764     .634692
+    5.700000    -.550685     .834712
+    6.000000    -.279415     .960170
+    6.300000     .016813     .999858
+    6.600000     .311541     .950232
+    6.900000     .578439     .815725
+    7.200000     .793667     .608351
+    7.500000     .937999     .346635
+    7.800000     .998543     .053955
+    8.100000     .969889    -.243544
+    8.400000     .854598    -.519288
+    8.700000     .662969    -.748646
+    9.000000     .412118    -.911130
+    9.300000     .124454    -.992225
+    9.600000    -.174326    -.984687
+    9.900000    -.457535    -.889191
+   10.200000    -.699874    -.714265
+   10.500000    -.879695    -.475536
+   10.800000    -.980936    -.194329
+   11.100000    -.994552     .104236
+   11.400000    -.919328     .393490
+   11.700000    -.761983     .647596
+   12.000000    -.536572     .843853
+   12.300000    -.263231     .964732
+   12.600000     .033623     .999434
+   12.900000     .327474     .944860
+   13.200000     .592073     .805883
+   13.500000     .803784     .594920
+   13.800000     .943695     .330814
+   14.100000     .999309     .037158
+   14.400000     .965657    -.259817
+   14.700000     .845746    -.533584
 END
 *** HALT at 2524; press Return to continue; enter 'h' for help or 'q' to quit
 halt> q
@@ -1051,8 +1093,6 @@ halt>
 ```
 
 #### Calculating π
-
-Running this program requires setting DIV_WORKAROUND to True in Py1620. (Apparently this emulator has some unknown bug in its division function that causes problems with division in Fortran.)
 
 ```
 $ cat pdq.txt pi.f pdq-fixed.txt > pi-deck.txt

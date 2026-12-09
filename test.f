@@ -1,7 +1,7 @@
       X=0
       PRINT 3
  3    FORMAT (36H           X      SIN(X)      COS(X))
-      DO 1 I=1,10
+      DO 1 I=1,50
       Y=SIN(X)
       Z=COS(X)
       PRINT 2,X,Y,Z
