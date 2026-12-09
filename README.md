@@ -37,6 +37,7 @@
     * [Symbolic Programming System (assembler)](#symbolic-programming-system-assembler)
     * [CU01 general op codes diagnostic](#cu01-general-op-codes-diagnostic)
     * [Credits](#credits)
+    * [License](#license)
     * [Further reading](#further-reading)
 
 ## Py1620 (IBM 1620 emulator in Python)
@@ -1224,6 +1225,10 @@ The IBM 1403 printer font is available at [ibm-1401.info](http://ibm-1401.info/S
 [IBM 1620 image](https://commons.wikimedia.org/wiki/File:Computer_History_Museum_P1020815_(313527189).jpg) by Takuya Oikawa, CC BY-SA 2.0 <https://creativecommons.org/licenses/by-sa/2.0>, via Wikimedia Commons
 
 IBM punch card image from [Douglas W. Jones's punched card collection](https://homepage.divms.uiowa.edu/~jones/cards/collection/i-onefield.shtml).
+
+### License
+
+Public Domain / CC0
 
 ### Further reading
 
