@@ -765,7 +765,15 @@ halt>
 
 GOTRAN is an interactive Fortran-like programming language for the IBM 1620. A program is entered from the typewriter (or read from cards) and after a final ```END``` statement, the machine halts. Starting the machine runs the program. Then it halts again and the next program can be entered.
 
-Note that real numbers always need to include a decimal point, so e.g. enter "5." instead of just "5"!
+Integer variable names start with I, J, K, L, M, or N, all other prefixes are for floating point variables.
+
+Note that floating point numbers always need to include a decimal point, so e.g. enter "5." instead of just "5".
+
+There can only be a single arithmetic operation or function per line, so longer equations need to be split up over several lines.
+
+The following table from the GOTRAN language documentation shows an overview of available commands:
+
+![GOTRAN overview](gotran.png "GOTRAN overview")
 
 Here are three GOTRAN programs. The first one computes the sine for different angles, the second one the Fibonacci sequence and the golden ratio, and the third one computes the golden ratio directly:
 
