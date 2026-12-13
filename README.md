@@ -775,7 +775,7 @@ The following table from the GOTRAN language documentation shows an overview of 
 
 ![GOTRAN overview](gotran.png "GOTRAN overview")
 
-Here are three GOTRAN programs. The first one is from the final page of the GOTRAN manual and prints a table of sine, cosine, and arctangent. The second one outputs the Fibonacci sequence and the golden ratio. And the third one computes the golden ratio directly without iteration:
+Here are three GOTRAN programs. The first one is from the final page of the GOTRAN manual and prints a table of sine, cosine, and arctangent values. The second one outputs the Fibonacci sequence and the golden ratio. And the third one computes the golden ratio directly without iteration:
 
 #### Print SIN/COS/ATN table
 
