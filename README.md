@@ -939,7 +939,12 @@ First, create a new card deck which contains the Fortran compiler, the source co
 
 ```$ cat pdq.txt test.f pdq-fixed.txt > pdq-deck.txt```
 
-Then run that deck to compile your program and get an object deck:
+Then run that deck to compile your program and get an object deck. The sense switch settings 0101 cause the Fortran compiler to…
+
+1. …print the source statements and symbol table.
+2. …not punch referenced source statements in the object deck.
+3. …compile subroutines into the object deck.
+4. …read the source program from cards instead of the typewriter.
 
 ```
 $ python3 py1620.py pdq-deck.txt 0101 test.txt
