@@ -157,8 +157,12 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 
 #### Documentation
 
+* GOTRAN_for_cards_Feb61.pdf
 * Nim.pdf: for nim.f and nim.txt
+* PDQ_FORTRAN.pdf
 * Tic_Tac_Toe_-_A_Learning_Program.pdf: for tic.txt
+
+(The GOTRAN and Fortran manuals have been edited to remove the compiler source code and other unnecessary pages, to reduce PDF file size.)
 
 #### Rosetta Code examples
 
