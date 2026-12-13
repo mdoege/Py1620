@@ -27,7 +27,7 @@
         * [Output as PNG images](#output-as-png-images)
     * [Day of the week (programmed in Fortran)](#day-of-the-week-programmed-in-fortran)
     * [GOTRAN](#gotran)
-        * [Print SIN/COS/ATN table](#print-sin-cos-atn-table)
+        * [Print SIN/COS/ATN table](#print-sincosatn-table)
         * [Fibonacci sequence and golden ratio (iterative)](#fibonacci-sequence-and-golden-ratio-iterative)
         * [Golden ratio (exact)](#golden-ratio-exact)
         * [Reading a GOTRAN program from punch cards](#reading-a-gotran-program-from-punch-cards)
