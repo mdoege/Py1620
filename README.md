@@ -27,7 +27,7 @@
         * [Output as PNG images](#output-as-png-images)
     * [Day of the week (programmed in Fortran)](#day-of-the-week-programmed-in-fortran)
     * [GOTRAN](#gotran)
-        * [Print SIN/COS/ATN table](#print-sincosatn-table)
+        * [Print sine/cosine/arctangent table](#print-sinecosinearctangent-table)
         * [Fibonacci sequence and golden ratio (iterative)](#fibonacci-sequence-and-golden-ratio-iterative)
         * [Golden ratio (exact)](#golden-ratio-exact)
         * [Reading a GOTRAN program from punch cards](#reading-a-gotran-program-from-punch-cards)
@@ -775,9 +775,9 @@ The following table from the GOTRAN language documentation shows an overview of 
 
 ![GOTRAN overview](gotran.png "GOTRAN overview")
 
-Here are three GOTRAN programs. The first one is from the final page of the GOTRAN manual and prints a table of sine, cosine, and arctangent values. The second one outputs the Fibonacci sequence and the golden ratio. And the third one computes the golden ratio directly without iteration:
+Here are three GOTRAN programs. The first one is from the last page of the GOTRAN manual (GOTRAN_for_cards_Feb61.pdf) and prints a table of sine, cosine, and arctangent values. The second one outputs the Fibonacci sequence and the golden ratio. And the third one computes the golden ratio directly without iteration:
 
-#### Print SIN/COS/ATN table
+#### Print sine/cosine/arctangent table
 
 ```
 $ python3 py1620.py gotran.txt 
