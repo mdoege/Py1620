@@ -27,7 +27,7 @@
         * [Output as PNG images](#output-as-png-images)
     * [Day of the week (programmed in Fortran)](#day-of-the-week-programmed-in-fortran)
     * [GOTRAN](#gotran)
-        * [Print sine table](#print-sine-table)
+        * [Print SIN/COS/ATN table](#print-sin-cos-atn-table)
         * [Fibonacci sequence and golden ratio (iterative)](#fibonacci-sequence-and-golden-ratio-iterative)
         * [Golden ratio (exact)](#golden-ratio-exact)
         * [Reading a GOTRAN program from punch cards](#reading-a-gotran-program-from-punch-cards)
@@ -775,24 +775,28 @@ The following table from the GOTRAN language documentation shows an overview of 
 
 ![GOTRAN overview](gotran.png "GOTRAN overview")
 
-Here are three GOTRAN programs. The first one computes the sine for different angles, the second one the Fibonacci sequence and the golden ratio, and the third one computes the golden ratio directly:
+Here are three GOTRAN programs. The first one is from the final page of the GOTRAN manual and prints a table of sine, cosine, and arctangent. The second one outputs the Fibonacci sequence and the golden ratio. And the third one computes the golden ratio directly without iteration:
 
-#### Print sine table
+#### Print SIN/COS/ATN table
 
 ```
 $ python3 py1620.py gotran.txt 
 
 *** HALT at 18156; press Return to continue; enter 'h' for help or 'q' to quit
-halt>  
-x=.3
+halt> 
+test=0.0
 
-do 1 i=1,10
+do 3 j=0,12
 
-a=sin(x)
+a=sin(test)
 
-print,i,x,a
+b=cos(test)
 
-1 x=x+.6
+c=atn(test)
+
+print,j,test,a,b,c
+
+3 test=test+0.10
 
 end
 
@@ -801,16 +805,19 @@ end
 *** HALT at 8514; press Return to continue; enter 'h' for help or 'q' to quit
 halt> 
 
- 001	 .30000000	 .29552020	
- 002	 .90000000	 .78332690	
- 003	 1.5000000	 .99749498	
- 004	 2.1000000	 .86320936	
- 005	 2.7000000	 .42737988	
- 006	 3.3000000	-.15774568	
- 007	 3.9000000	-.68776615	
- 008	 4.5000000	-.97753012	
- 009	 5.1000000	-.92581468	
- 010	 5.7000000	-.55068554	
+ 000	 0.0	 0.0	 1.0000000	 0.0	
+ 001	 .10000000	 9.9833414E-02	 .99500416	 9.9668652E-02	
+ 002	 .20000000	 .19866932	 .98006658	 .19739555	
+ 003	 .30000000	 .29552020	 .95533649	 .29145680	
+ 004	 .40000000	 .38941834	 .92106100	 .38050637	
+ 005	 .50000000	 .47942554	 .87758256	 .46364761	
+ 006	 .60000000	 .56464247	 .82533561	 .54041950	
+ 007	 .70000000	 .64421769	 .76484218	 .61072595	
+ 008	 .80000000	 .71735608	 .69670671	 .67474093	
+ 009	 .90000000	 .78332690	 .62160997	 .73281509	
+ 010	 1.0000000	 .84147098	 .54030231	 .78539816	
+ 011	 1.1000000	 .89120736	 .45359612	 .83298127	
+ 012	 1.2000000	 .93203909	 .36235776	 .87605805	
 END OF PROGRAM
 
 
