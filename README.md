@@ -48,11 +48,11 @@ An easy-to-use [IBM 1620](https://en.wikipedia.org/wiki/IBM_1620) emulator in Py
 
 * Standard Python integer math is used instead of the addition and multiplication tables in 1620 memory, so the emulator is pretty fast.
 
-* IBM 1620 inputs and outputs are "punch cards" (text files in SIMH format) and the "typewriter" (terminal).
+* IBM 1620 inputs and outputs are punch cards (text files in SIMH format) and the typewriter (terminal).
 
 * There is a built-in debugger, inspired by the debugger in SIMH.
 
-* This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe, Nim, or "99 Bottles of Beer" by Chuck Guzis among others.
+* This emulator is complete enough to run e.g. the famous IBM 1620 baseball game, the [Computer History Museum](https://computerhistory.org/)'s [Power of Two](https://github.com/IBM-1620/Junior/blob/master/diagnostics/binaries/APP_Power_Of_2.cmem) demo program, 2D tic-tac-toe, Nim, or 99 Bottles of Beer by Chuck Guzis among others.
 
 * This README file demonstrates various 1620 games and demo programs. It also shows how to compile source code with the PDQ Fortran compiler or how to run GOTRAN and assembly programs.
 
