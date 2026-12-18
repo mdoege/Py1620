@@ -1,0 +1,42 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: babbage.sps    Assembled: 12/18/2026 @ 17:51
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 26 00622 00601        LOOP   TF   SQ,N            ,,, COPY N TO SQ
+      3  00426 23 00622 00601               M    SQ,N            ,,, MULTIPLY SQ WITH N
+      4  00438 26 00622 00099               TF   SQ,99           ,,, GET RESULT FROM MULTIPLICATION AREA
+      5  00450 32 00617 00000               SF   SQ-5            ,,, SET FLAG FOR TESTING
+      6  00462 24 00622 00628               C    SQ,TAR          ,,, COMPARE SQUARE AND TARGET VALUE
+      7  00474 33 00617 00000               CF   SQ-5            ,,, CLEAR FLAG
+      8  00486 47 00534 01200               BNE  SKIP            ,,, JUMP TO SKIP IF UNEQUAL
+      9  00498 38 00597 00100               WNTY N-4             ,,, PRINT N
+     10  00510 34 00000 00102               RCTY                 ,,, RETURN CARRIAGE
+     11  00522 48 00000 00000               H                    ,,, HALT COMPUTER, RESULT FOUND
+                        _    
+     12  00534 11 00601 00001        SKIP   AM   N,1             ,,, INCREASE N
+     13  00546 24 00601 00591               C    N,MAX           ,,, COMPARE N TO MAX
+     14  00558 47 00414 01300               BL   LOOP            ,,, JUMP BACK TO LOOP IF MAX NOT REACHED
+     15  00570 48 00000 00000               H                    ,,, HALT COMPUTER, NO RESULT
+               _             
+     16  00582 0000100000            MAX    DC   10,100000       ,,, MAXIMUM NUMBER
+               _             
+     17  00592 0000000002            N      DC   10,2            ,,, CURRENT VALUE
+     18  00602 @                            DC   1,@             ,,, ADD A RECORD MARK SO N CAN BE PRINTED
+               _             
+     19  00603 000000..000000        SQ     DC   20,0            ,,, SQUARE OF N
+               _             
+     20  00623 269696                TAR    DC   6,269696        ,,, TARGET END DIGITS
+     21  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  LOOP     00414  <inst>        2       14
+  MAX      00591  DC           16       13
+  N        00601  DC           17        2        3        9       12       13
+  SKIP     00534  <inst>       12        8
+  SQ       00622  DC           19        2        3        4        5        6        7
+  START    00402  <inst>        1       21
+  TAR      00628  DC           20        6
