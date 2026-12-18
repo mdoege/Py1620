@@ -172,7 +172,7 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * cell: cellular automaton
 * fibo: Fibonacci numbers
 * fizzbuzz: FizzBuzz
-* guess: guess the number with feedback
+* guess: guess the number with feedback (enter ```t1``` in the debugger for the game to start)
 * mand: Mandelbrot set
 * sieve: sieve of Eratosthenes
 
