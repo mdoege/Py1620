@@ -166,12 +166,13 @@ The ```DEBUG``` flag in line 6 of py1620.py enables **logging a CPU trace** to `
 
 #### Rosetta Code examples
 
-The ```rosetta_code/``` directory contains six assembly programs which were created for [Rosetta Code](https://rosettacode.org/wiki/Category:IBM_1620_SPS):
+The ```rosetta_code/``` directory contains the following assembly programs which were created for [Rosetta Code](https://rosettacode.org/wiki/Category:IBM_1620_SPS):
 
 * babbage: Babbage problem ("What is the smallest positive integer whose square ends in the digits 269,696?")
 * cell: cellular automaton
 * fibo: Fibonacci numbers
 * fizzbuzz: FizzBuzz
+* guess: guess the number with feedback
 * mand: Mandelbrot set
 * sieve: sieve of Eratosthenes
 

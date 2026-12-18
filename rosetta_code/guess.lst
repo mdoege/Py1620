@@ -1,0 +1,65 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: guess.sps    Assembled: 12/18/2026 @ 21:07
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 39 00689 00100               WATY MSG1            ,,, PRINT TITLE
+      3  00426 34 00000 00102               RCTY
+      4  00438 34 00000 00102               RCTY
+                        _    
+      5  00450 11 00682 00001        WAIT   AM   NUM,1           ,,, INCREASE SECRET NUMBER
+                        _    
+      6  00462 14 00682 00101               CM   NUM,101         ,,, CHECK IF LIMIT REACHED
+      7  00474 47 00498 01200               BNE  SKIP
+                        _    
+      8  00486 16 00682 00001               TFM  NUM,1           ,,, RESET NUM TO 1
+      9  00498 47 00450 00100        SKIP   BNI  WAIT,100        ,,, WAIT FOR SENSE SWITCH 1
+     10  00510 39 00745 00100               WATY MSG2            ,,, PROMPT THE PLAYER
+     11  00522 34 00000 00102        ENTER  RCTY
+     12  00534 36 00685 00100               RNTY GUESS-2         ,,, GET NUMBER FROM PLAYER
+     13  00546 24 00687 00682               C    GUESS,NUM       ,,, COMPARE NUMBERS
+     14  00558 34 00000 00102               RCTY
+     15  00570 47 00606 01200               BNE  T1
+     16  00582 39 00849 00100               WATY MSG3            ,,, CORRECT GUESS
+     17  00594 48 00000 00000               H
+     18  00606 46 00642 01100        T1     BH   T2
+     19  00618 39 00893 00100               WATY MSG4            ,,, TOO LOW
+     20  00630 49 00522 00000               B    ENTER
+     21  00642 39 00931 00100        T2     WATY MSG5            ,,, TOO HIGH
+     22  00654 49 00522 00000               B    ENTER
+     23  00666 48 00000 00000               H
+               _             
+     24  00678 00001                 NUM    DC   5,1             ,,, THE SECRET NUMBER
+               _             
+     25  00683 00000                 GUESS  DC   5,0             ,,, PLAYER GUESS
+               _             
+     26  00688 664553..45590@        MSG1   DAC  28,WELCOME TO GUESS THE NUMBER@
+               _             
+     27  00744 575345..474963        MSG2   DAC  26,PLEASE ENTER A THREE-DIGIT
+               _             
+     28  00796 005564..70700@               DAC  26, NUMBER BETWEEN 1 AND 100@
+               _             
+     29  00848 435659..56550@        MSG3   DAC  22,CORRECT, YOU HAVE WON@
+               _             
+     30  00892 635656..49550@        MSG4   DAC  19,TOO LOW, TRY AGAIN@
+               _             
+     31  00930 635656..49550@        MSG5   DAC  20,TOO HIGH, TRY AGAIN@
+     32  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  ENTER    00522  <inst>       11       20       22
+  GUESS    00687  DC           25       12       13
+  MSG1     00689  DAC          26        2
+  MSG2     00745  DAC          27       10
+  MSG3     00849  DAC          29       16
+  MSG4     00893  DAC          30       19
+  MSG5     00931  DAC          31       21
+  NUM      00682  DC           24        5        6        8       13
+  SKIP     00498  <inst>        9        7
+  START    00402  <inst>        1       32
+  T1       00606  <inst>       18       15
+  T2       00642  <inst>       21       18
+  WAIT     00450  <inst>        5        9
