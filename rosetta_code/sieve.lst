@@ -1,0 +1,60 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: sieve.sps    Assembled: 12/18/2026 @ 18:19
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 26 00675 00686               TF   MAXM,ARR
+      3  00426 21 00675 00670               A    MAXM,MAX        ,,, CALCULATE HIGHEST ARRAY ADDRESS
+      4  00438 41 00000 00000        LOOPO  NOP                  ,,, OUTER LOOP OVER CANDIDATE VALUES N
+                        _    
+      5  00450 11 00680 00001               AM   N,1
+      6  00462 26 00691 00686               TF   CUR,ARR
+      7  00474 21 00691 00680               A    CUR,N
+      8  00486 26 00509 00691               TF   GET+11,CUR      ,,, SELF-MODIFYING CODE TO ACCESS
+      9  00498 25 00696 00691        GET    TD   TEST,CUR        ,,,   THE SIEVE ARRAY
+                        _    
+     10  00510 14 00696 00001               CM   TEST,1
+     11  00522 46 00630 01200               BE   SKIP            ,,, JUMP TO LABEL SKIP IF N IS NOT PRIME
+     12  00534 38 00676 00100               WNTY N-4             ,,, PRINT NUMBER
+     13  00546 34 00000 00102               RCTY
+     14  00558 41 00000 00000        LOOPI  NOP                  ,,, INNER LOOP TO ADD ONES TO SIEVE ARRAY
+     15  00570 21 00691 00680               A    CUR,N
+     16  00582 26 00600 00691               TF   SET+6,CUR       ,,, SELF-MODIFYING CODE TO ACCESS
+     17  00594 15 00691 00001        SET    TDM  CUR,1           ,,,   THE SIEVE ARRAY
+     18  00606 24 00691 00675               C    CUR,MAXM        ,,, CHECK IF END OF ARRAY HAS BEEN REACHED
+     19  00618 47 00558 01300               BL   LOOPI           ,,, IF NOT, JUMP BACK TO INNER LOOP
+     20  00630 24 00680 00670        SKIP   C    N,MAX
+     21  00642 47 00438 01300               BL   LOOPO           ,,, JUMP BACK TO OUTER LOOP IF MAX NOT REACHED
+     22  00654 48 00000 00000               H                    ,,, HALT COMPUTER
+               _             
+     23  00666 00100                 MAX    DC   5,100           ,,, MAXIMUM NUMBER TO CHECK
+               _             
+     24  00671 00000                 MAXM   DC   5,0             ,,, HIGHEST ARRAY ADDRESS
+               _             
+     25  00676 00001                 N      DC   5,1             ,,, CURRENT CANDIDATE VALUE
+     26  00681 @                            DC   1,@             ,,, PUT A RECORD MARK HERE, SO N CAN BE PRINTED
+               _             
+     27  00682 10000                 ARR    DC   5,10000         ,,, START ADDRESS OF SIEVE ARRAY
+               _             
+     28  00687 00000                 CUR    DC   5,0             ,,, POINTER INTO ARRAY
+               _             
+     29  00692 00000                 TEST   DC   5,0             ,,, TEST VALUES TO GET FROM ARRAY
+     30  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  ARR      00686  DC           27        2        6
+  CUR      00691  DC           28        6        7        8        9       15       16       17
+                                        18
+  GET      00498  <inst>        9        8
+  LOOPI    00558  <inst>       14       19
+  LOOPO    00438  <inst>        4       21
+  MAX      00670  DC           23        3       20
+  MAXM     00675  DC           24        2        3       18
+  N        00680  DC           25        5        7       12       15       20
+  SET      00594  <inst>       17       16
+  SKIP     00630  <inst>       20       11
+  START    00402  <inst>        1       30
+  TEST     00696  DC           29        9       10
