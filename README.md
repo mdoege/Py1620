@@ -174,12 +174,15 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * fizzbuzz: FizzBuzz
 * guess: guess the number with feedback (enter ```t1``` in the debugger for the game to start)
 * mand: Mandelbrot set
+* rot-13: [ROT-13](https://en.wikipedia.org/wiki/ROT13) cipher
 * sieve: sieve of Eratosthenes
 * spam: infinite loop printing ```SPAM```, for the Loops/Infinite task
 
 Except for the Mandelbrot set (which requires floating point instructions), all programs work in Py1620.
 
-Assembly was done with [SPS1620](https://github.com/IBM-1620/SPS1620), a Java-based cross-assembler, to create the CRD/CMEM/LST output files.
+Assembly was done with [SPS1620](https://github.com/IBM-1620/SPS1620), a Java-based cross-assembler, to create the CRD/CMEM/LST output files:
+
+```java -jar SPS1620.jar source_code.sps -crd -cmem -pass1errors -20 -nohalt```
 
 The TXT files on the other hand have been assembled in Py1620 with the SPS assembler. The main difference is that the TXT binaries will halt after loading.
 

@@ -1,0 +1,87 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: rot-13.sps    Assembled: 12/19/2026 @ 15:22
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 34 00000 00102               RCTY
+      3  00426 37 00819 00100               RATY INP             ,,, READ STRING
+      4  00438 45 00462 00819        LOOP   BNR  DOIT,INP        ,,, TEST IF END OF STRING REACHED
+      5  00450 49 00402 00000               B    START           ,,, YES, STRING IS DONE, GET NEW INPUT
+      6  00462 32 00818 00000        DOIT   SF   INP-1
+      7  00474 33 00819 00000               CF   INP
+      8  00486 26 00802 00819               TF   CHAR,INP        ,,, COPY FIRST CHARACTER CODE TO CHAR
+                        _    
+      9  00498 14 00802 00040               CM   CHAR,40         ,,, SKIP
+     10  00510 47 00750 01300               BL   OUT             ,,,      ROT-13
+                        _    
+     11  00522 14 00802 00069               CM   CHAR,69         ,,,             IF
+     12  00534 46 00750 01100               BH   OUT             ,,,                NOT
+                        _    
+     13  00546 14 00802 00050               CM   CHAR,50         ,,,                    A
+     14  00558 46 00750 01200               BE   OUT             ,,,                      LETTER
+                        _    
+     15  00570 16 00812 00000               TFM  I,0             ,,, INITIALIZE LOOP INDEX I TO 0
+                        _    
+     16  00582 11 00802 00001        SHIFT  AM   CHAR,1          ,,, ADD 1 TO CHARACTER CODE
+                        _    
+     17  00594 14 00802 00050               CM   CHAR,50         ,,, CHECK IF AT CHARACTER CODE 50 (])
+     18  00606 47 00630 01200               BNE  NO50
+                        _    
+     19  00618 11 00802 00001               AM   CHAR,1          ,,, IF SO, MOVE TO CHARACTER CODE 51 (J)
+                        _    
+     20  00630 14 00802 00070        NO50   CM   CHAR,70         ,,, CHECK IF AT CHARACTER CODE 70 (0)
+     21  00642 47 00666 01200               BNE  NO70
+                        _    
+     22  00654 16 00802 00041               TFM  CHAR,41         ,,, IF SO, MOVE TO CHARACTER CODE 41 (A)
+                        _    
+     23  00666 14 00802 00060        NO70   CM   CHAR,60         ,,, CHECK IF AT CHARACTER CODE 60
+     24  00678 47 00702 01200               BNE  NO60
+                        _    
+     25  00690 11 00802 00002               AM   CHAR,2          ,,, IF SO, SKIP TWO CODES
+                        _    
+     26  00702 11 00812 00001        NO60   AM   I,1             ,,, INCREASE LOOP COUNTER
+     27  00714 24 00812 00807               C    I,SH            ,,, CHECK IF SHIFTED ENOUGH
+     28  00726 46 00750 01200               BE   OUT             ,,, IF SO, JUMP TO OUT
+     29  00738 49 00582 00000               B    SHIFT           ,,, OTHERWISE, SHIFT SOME MORE
+     30  00750 26 00815 00802        OUT    TF   PR,CHAR         ,,, MOVE CHARACTER TO OUTPUT
+     31  00762 39 00815 00100               WATY PR              ,,, PRINT CHARACTER
+     32  00774 31 00818 00820               TR   INP-1,INP+1     ,,, SHIFT INPUT STRING LEFT BY ONE CHARACTER
+     33  00786 49 00438 00000               B    LOOP            ,,, REPEAT LOOP FOR NEXT CHARACTER
+               _             
+     34  00798 00000                 CHAR   DC   5,0             ,,, INPUT CHARACTER
+               _             
+     35  00803 00013                 SH     DC   5,13            ,,, NUMBER OF CHARACTERS TO SHIFT BY
+               _             
+     36  00808 00000                 I      DC   5,0             ,,, LOOP INDEX
+               _             
+     37  00814 410@                  PR     DAC  2,A@            ,,, OUTPUT CHARACTER
+               _             
+     38  00818 000000..000000        INP    DAC  20,
+               _             
+     39  00858 000000..000000               DAC  20,
+               _             
+     40  00898 000000..000000               DAC  20,
+               _             
+     41  00938 000000..000000               DAC  20,
+               _             
+     42  00978 0@                           DAC  1,@
+     43  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  CHAR     00802  DC           34        8        9       11       13       16       17       19
+                                        20       22       23       25       30
+  DOIT     00462  <inst>        6        4
+  I        00812  DC           36       15       26       27
+  INP      00819  DAC          38        3        4        6        7        8       32
+  LOOP     00438  <inst>        4       33
+  NO50     00630  <inst>       20       18
+  NO60     00702  <inst>       26       24
+  NO70     00666  <inst>       23       21
+  OUT      00750  <inst>       30       10       12       14       28
+  PR       00815  DAC          37       30       31
+  SH       00807  DC           35       27
+  SHIFT    00582  <inst>       16       29
+  START    00402  <inst>        1        5       43
