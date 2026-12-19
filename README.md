@@ -175,6 +175,7 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * guess: guess the number with feedback (enter ```t1``` in the debugger for the game to start)
 * mand: Mandelbrot set
 * sieve: sieve of Eratosthenes
+* spam: infinite loop printing ```SPAM```, for the Loops/Infinite task
 
 Except for the Mandelbrot set (which requires floating point instructions), all programs work in Py1620.
 

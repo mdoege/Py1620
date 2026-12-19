@@ -1,0 +1,17 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: spam.sps    Assembled: 12/19/2026 @ 01:26
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 39 00439 00100               WATY SPAM            ,,, PRINT TEXT
+      3  00426 49 00402 00000               B    START           ,,, INFINITE LOOP
+               _             
+      4  00438 625741540@            SPAM   DAC  5,SPAM@
+      5  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  SPAM     00439  DAC           4        2
+  START    00402  <inst>        1        3        5
