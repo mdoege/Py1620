@@ -1,0 +1,39 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: cube.sps    Assembled: 12/19/2026 @ 21:00
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 23 00562 00562        LOOP   M    N,N
+      3  00426 26 00582 00099               TF   PROD,99
+      4  00438 23 00582 00562               M    PROD,N
+      5  00450 26 00582 00099               TF   PROD,99
+      6  00462 21 00597 00582               A    SUM,PROD
+      7  00474 38 00589 00100               WNTY SUM-8           ,,, PRINT CURRENT SUM
+      8  00486 34 00000 00101               SPTY
+                        _    
+      9  00498 11 00562 00001               AM   N,1
+     10  00510 24 00562 00567               C    N,MAX
+     11  00522 47 00414 01300               BL   LOOP
+     12  00534 34 00000 00102               RCTY
+     13  00546 48 00000 00000               H                    ,,, HALT COMPUTER
+               _             
+     14  00558 00000                 N      DC   5,0
+               _             
+     15  00563 00050                 MAX    DC   5,50
+               _             
+     16  00568 000000..000000        PROD   DC   15,0
+               _             
+     17  00583 000000..000000        SUM    DC   15,0
+     18  00598 @                            DC   1,@             ,,, PUT A RECORD MARK HERE, SO SUM CAN BE PRINTED
+     19  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  LOOP     00414  <inst>        2       11
+  MAX      00567  DC           15       10
+  N        00562  DC           14        2        4        9       10
+  PROD     00582  DC           16        3        4        5        6
+  START    00402  <inst>        1       19
+  SUM      00597  DC           17        6        7
