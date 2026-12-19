@@ -184,6 +184,10 @@ Assembly was done with [SPS1620](https://github.com/IBM-1620/SPS1620), a Java-ba
 
 ```java -jar SPS1620.jar source_code.sps -crd -cmem -pass1errors -20 -nohalt```
 
+To print a list of command line options:
+
+```java -jar SPS1620.jar -help```
+
 The TXT files on the other hand have been assembled in Py1620 with the SPS assembler. The main difference is that the TXT binaries will halt after loading.
 
 ### Some background information
