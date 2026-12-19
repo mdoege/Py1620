@@ -1,0 +1,77 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: doors.sps    Assembled: 12/19/2026 @ 23:49
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 39 00813 00100               WATY MSG1
+      3  00426 34 00000 00102               RCTY
+      4  00438 34 00000 00102               RCTY
+      5  00450 26 00795 00805               TF   MAXM,ARR
+      6  00462 21 00795 00790               A    MAXM,MAX        ,,, CALCULATE HIGHEST ARRAY ADDRESS
+                        _    
+      7  00474 11 00795 00001               AM   MAXM,1
+      8  00486 41 00000 00000        LOOPO  NOP                  ,,, OUTER LOOP OVER VALUES N
+                        _    
+      9  00498 11 00800 00001               AM   N,1
+     10  00510 26 00810 00805               TF   CUR,ARR
+     11  00522 41 00000 00000        LOOPI  NOP                  ,,, INNER LOOP TO ADD FLAG BITS TO ARRAY
+     12  00534 26 00557 00810               TF   FLIP+11,CUR
+     13  00546 44 00594 00810        FLIP   BNF  ONE,CUR
+     14  00558 26 00576 00810               TF   CF1+6,CUR
+     15  00570 33 00810 00000        CF1    CF   CUR
+     16  00582 49 00618 00000               B    DONE
+     17  00594 26 00612 00810        ONE    TF   SF1+6,CUR
+     18  00606 32 00810 00000        SF1    SF   CUR
+     19  00618 21 00810 00800        DONE   A    CUR,N
+     20  00630 24 00810 00795               C    CUR,MAXM
+     21  00642 47 00522 01300               BL   LOOPI
+     22  00654 24 00800 00790               C    N,MAX
+     23  00666 47 00486 01300               BL   LOOPO
+     24  00678 26 00810 00805               TF   CUR,ARR         ,,, OUTPUT RESULTS
+     25  00690 26 00713 00810        OUT    TF   GET+11,CUR
+     26  00702 44 00738 00810        GET    BNF  INC,CUR
+     27  00714 38 00808 00100               WNTY CUR-2           ,,, PRINT OPEN DOOR NUMBER
+     28  00726 34 00000 00102               RCTY
+                        _    
+     29  00738 11 00810 00001        INC    AM   CUR,1
+     30  00750 24 00810 00795               C    CUR,MAXM
+     31  00762 47 00690 01300               BL   OUT
+     32  00774 48 00000 00000               H                    ,,, HALT COMPUTER
+               _             
+     33  00786 00100                 MAX    DC   5,100           ,,, MAXIMUM DOOR INTERVAL
+               _             
+     34  00791 00000                 MAXM   DC   5,0             ,,, HIGHEST ARRAY ADDRESS
+               _             
+     35  00796 00000                 N      DC   5,0             ,,, CURRENT DOOR INTERVAL
+               _             
+     36  00801 10000                 ARR    DC   5,10000         ,,, START ADDRESS OF ARRAY
+               _             
+     37  00806 00000                 CUR    DC   5,0             ,,, POINTER INTO ARRAY
+     38  00811 @                            DC   1,@             ,,, RECORD MARK SO CUR CAN BE PRINTED
+               _             
+     39  00812 717070..59620@        MSG1   DAC  10,100 DOORS@
+     40  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  ARR      00805  DC           36        5       10       24
+  CF1      00570  <inst>       15       14
+  CUR      00810  DC           37       10       12       13       14       15       17       18
+                                        19       20       24       25       26       27       29
+                                        30
+  DONE     00618  <inst>       19       16
+  FLIP     00546  <inst>       13       12
+  GET      00702  <inst>       26       25
+  INC      00738  <inst>       29       26
+  LOOPI    00522  <inst>       11       21
+  LOOPO    00486  <inst>        8       23
+  MAX      00790  DC           33        6       22
+  MAXM     00795  DC           34        5        6        7       20       30
+  MSG1     00813  DAC          39        2
+  N        00800  DC           35        9       19       22
+  ONE      00594  <inst>       17       13
+  OUT      00690  <inst>       25       31
+  SF1      00606  <inst>       18       17
+  START    00402  <inst>        1       40

@@ -171,6 +171,7 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * babbage: Babbage problem ("What is the smallest positive integer whose square ends in the digits 269,696?")
 * cell: cellular automaton
 * cube: sum of first 50 cubes, with N = 0 to 49
+* doors: 100 doors
 * fibo: Fibonacci numbers
 * fizzbuzz: FizzBuzz
 * guess: guess the number with feedback (enter ```t1``` in the debugger for the game to start)
