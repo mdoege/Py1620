@@ -1,0 +1,64 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: fac.sps    Assembled: 12/20/2026 @ 14:54
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 38 00711 00100        LOOP   WNTY FACN-1          ,,, PRINT FACN
+      3  00426 34 00000 00101               SPTY
+      4  00438 27 00504 00712               BT   FAC,FACN        ,,, PASS FACN VALUE TO SUBROUTINE FAC
+                        _    
+      5  00450 11 00712 00001               AM   FACN,1          ,,, ADD 1 TO FACN
+                        _    
+      6  00462 14 00712 00020               CM   FACN,20         ,,, LOOP OVER FACTORIALS
+      7  00474 47 00414 01100               BNH  LOOP            ,,, JUMP BACK TO LOOP IF 20 NOT YET REACHED
+      8  00486 48 00000 00000               H                    ,,, HALT WHEN DONE
+               _             
+      9  00498 00000                 N      DC   5,0             ,,, INPUT VALUE N GOES HERE
+                        _    
+     10  00504 14 00503 00002        FAC    CM   FAC-1,2         ,,, START OF FACTORIAL SUBROUTINE
+     11  00516 47 00672 01300               BL   PRINT           ,,, JUMP TO PRINT AND OUTPUT 1 IF N LESS THAN 2
+                        _    
+     12  00528 16 00739 00002               TFM  L2,2            ,,, OTHERWISE SET UP VARIABLES FOR LOOP
+                        _    
+     13  00540 16 00759 00001               TFM  F,1
+     14  00552 41 00000 00000        LOOP2  NOP                  ,,, ITERATIVE LOOP FOR FACTORIAL
+     15  00564 23 00759 00739               M    F,L2
+     16  00576 32 00080 00000               SF   80              ,,, LIMIT MULTIPLICATION RESULT TO 20 DIGITS
+     17  00588 26 00759 00099               TF   F,99
+                        _    
+     18  00600 11 00739 00001               AM   L2,1
+     19  00612 24 00739 00503               C    L2,FAC-1
+     20  00624 47 00552 01100               BNH  LOOP2
+     21  00636 38 00741 00100               WNTY F-18            ,,, OUTPUT F
+     22  00648 34 00000 00102               RCTY
+     23  00660 42 00000 00000               BB                   ,,, BRANCH BACK TO MAIN LOOP
+     24  00672 38 00715 00100        PRINT  WNTY ONE-18          ,,, OUTPUT 1
+     25  00684 34 00000 00102               RCTY
+     26  00696 42 00000 00000               BB                   ,,, BRANCH BACK TO MAIN LOOP
+               _             
+     27  00708 00000                 FACN   DC   5,0             ,,, WHICH FACTORIAL TO PRINT
+     28  00713 @                            DC   1,@             ,,, ADD A RECORD MARK SO FACN CAN BE PRINTED
+               _             
+     29  00714 000000..000001        ONE    DC   20,1
+     30  00734 @                            DC   1,@             ,,, ADD A RECORD MARK SO ONE CAN BE PRINTED
+               _             
+     31  00735 00000                 L2     DC   5,0             ,,, LOOP 2 INDEX
+               _             
+     32  00740 000000..000000        F      DC   20,0
+     33  00760 @                            DC   1,@             ,,, ADD A RECORD MARK SO F CAN BE PRINTED
+     34  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  F        00759  DC           32       13       15       17       21
+  FAC      00504  <inst>       10        4       10       19
+  FACN     00712  DC           27        2        4        5        6
+  L2       00739  DC           31       12       15       18       19
+  LOOP     00414  <inst>        2        7
+  LOOP2    00552  <inst>       14       20
+  N        00502  DC            9
+  ONE      00733  DC           29       24
+  PRINT    00672  <inst>       24       11
+  START    00402  <inst>        1       34
