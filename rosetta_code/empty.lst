@@ -1,0 +1,12 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: empty.sps    Assembled: 12/20/2026 @ 15:41
+
+      1  00402 48 00000 00000        START  H
+      2  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  START    00402  <inst>        1        2

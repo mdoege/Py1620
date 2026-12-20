@@ -172,6 +172,7 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * cell: cellular automaton
 * cube: sum of first 50 cubes, with N = 0 to 49
 * doors: 100 doors
+* empty: empty program
 * fac: factorial
 * fibo: Fibonacci numbers
 * fizzbuzz: FizzBuzz
