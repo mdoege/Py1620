@@ -177,6 +177,7 @@ The ```rosetta_code/``` directory contains the following assembly programs which
 * fibo: Fibonacci numbers
 * fizzbuzz: FizzBuzz
 * guess: guess the number with feedback (enter ```t1``` in the debugger for the game to start)
+* icomp: integer comparison (integers must be positive and have five digits with leading zeros)
 * mand: Mandelbrot set
 * rot-13: [ROT-13](https://en.wikipedia.org/wiki/ROT13) cipher
 * sieve: sieve of Eratosthenes

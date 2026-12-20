@@ -1,0 +1,62 @@
+IBM 1620 Jr. SPS Assembler (v1.05)    Source: icomp.sps    Assembled: 12/20/2026 @ 23:15
+
+      1  00402 34 00000 00102        START  RCTY                 ,,, RETURN CARRIAGE
+      2  00414 39 00691 00100               WATY MSG1            ,,, PRINT TITLE
+      3  00426 34 00000 00102               RCTY
+      4  00438 34 00000 00102               RCTY
+      5  00450 39 00729 00100        ENTER  WATY MSG2            ,,, PROMPT THE PLAYER
+      6  00462 34 00000 00102               RCTY
+      7  00474 36 00679 00100               RNTY NUM1-4          ,,, GET NUMBER FROM PLAYER
+      8  00486 39 00771 00100               WATY MSG3            ,,, PROMPT THE PLAYER
+      9  00498 34 00000 00102               RCTY
+     10  00510 36 00685 00100               RNTY NUM2-4          ,,, GET NUMBER FROM PLAYER
+     11  00522 24 00683 00689               C    NUM1,NUM2       ,,, COMPARE NUMBERS
+     12  00534 34 00000 00102               RCTY
+     13  00546 47 00582 01200               BNE  T1
+     14  00558 39 00815 00100               WATY MSG4            ,,, EQUAL
+     15  00570 49 00630 00000               B    END
+     16  00582 46 00618 01100        T1     BH   T2
+     17  00594 39 00851 00100               WATY MSG5            ,,, SMALLER
+     18  00606 49 00630 00000               B    END
+     19  00618 39 00885 00100        T2     WATY MSG6            ,,, GREATER
+     20  00630 34 00000 00102        END    RCTY
+     21  00642 34 00000 00102               RCTY
+     22  00654 49 00450 00000               B    ENTER
+     23  00666 48 00000 00000               H
+               _             
+     24  00678 000000                NUM1   DC   6,0
+               _             
+     25  00684 000000                NUM2   DC   6,0
+               _             
+     26  00690 495563..56550@        MSG1   DAC  19,INTEGER COMPARISON@
+               _             
+     27  00728 455563..00410@        MSG2   DAC  21,ENTER FIRST NUMBER A@
+               _             
+     28  00770 455563..00420@        MSG3   DAC  22,ENTER SECOND NUMBER B@
+               _             
+     29  00814 410041..41530@        MSG4   DAC  18,A AND B ARE EQUAL@
+               _             
+     30  00850 410049..00420@        MSG5   DAC  17,A IS LESS THAN B@
+               _             
+     31  00884 410049..00420@        MSG6   DAC  20,A IS GREATER THAN B@
+     32  00402                              DEND START
+
+                                 Symbol Cross-Reference Table
+                                 ============================
+
+
+  Symbol   Addr.  Type    Defined  References
+  -------  -----  ------  -------  -------------------------------------------------------------
+  END      00630  <inst>       20       15       18
+  ENTER    00450  <inst>        5       22
+  MSG1     00691  DAC          26        2
+  MSG2     00729  DAC          27        5
+  MSG3     00771  DAC          28        8
+  MSG4     00815  DAC          29       14
+  MSG5     00851  DAC          30       17
+  MSG6     00885  DAC          31       19
+  NUM1     00683  DC           24        7       11
+  NUM2     00689  DC           25       10       11
+  START    00402  <inst>        1       32
+  T1       00582  <inst>       16       13
+  T2       00618  <inst>       19       16
